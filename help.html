@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المساعدة والسياسات - The Best Academy</title>
+<link rel="icon" type="image/png" href="the.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1628; --bg2:#0d1f3c; --card:#111f38; --card2:#0f1c33;
+    --gold:#e8b931; --gold2:#d4a017; --text:#eef2fb; --muted:#93a1bd;
+    --green:#2ecc71; --red:#e74c3c; --blue:#3498db; --border:rgba(232,185,49,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',Tahoma,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(232,185,49,.07),transparent 60%),
+               radial-gradient(900px 500px at 0% 110%,rgba(52,152,219,.06),transparent 55%),
+               linear-gradient(160deg,var(--bg),var(--bg2));
+    color:var(--text); min-height:100vh; line-height:1.9;
+  }
+  ::selection{background:rgba(232,185,49,.35);color:#fff}
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-track{background:var(--bg2)}
+  ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+
+  /* ===== الهيدر ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,22,40,.9);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    max-width:960px;margin:auto;padding:12px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);box-shadow:0 0 18px rgba(232,185,49,.25)}
+  .brand h1{font-size:18px;color:var(--gold);font-weight:800;line-height:1.2}
+  .brand p{font-size:11px;color:var(--muted)}
+  .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lang-btn{
+    display:flex;align-items:center;gap:6px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628;
+    border:none;padding:8px 18px;border-radius:30px;cursor:pointer;
+    font-family:'Cairo';font-weight:700;font-size:13px;transition:.3s;
+    box-shadow:0 4px 15px rgba(232,185,49,.25);
+  }
+  .lang-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(232,185,49,.4)}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    border:1.5px solid var(--gold);color:var(--gold);
+    padding:7px 16px;border-radius:30px;font-size:12px;font-weight:600;transition:.3s;
+  }
+  .back-btn:hover{background:rgba(232,185,49,.1)}
+
+  /* ===== البطل ===== */
+  .hero{max-width:960px;margin:0 auto;padding:46px 18px 8px;text-align:center}
+  .hero img{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 40px rgba(232,185,49,.2);margin-bottom:14px;animation:float 3.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .hero h2{font-size:30px;font-weight:800;color:var(--gold);margin-bottom:6px}
+  .hero .sub{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto}
+  .nav-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px auto 6px;max-width:960px;padding:0 18px}
+  .nav-pills a{
+    text-decoration:none;color:var(--text);font-size:13px;font-weight:600;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+    padding:7px 18px;border-radius:30px;transition:.3s;
+  }
+  .nav-pills a i{color:var(--gold);margin-inline-end:5px}
+  .nav-pills a:hover{border-color:var(--gold);background:rgba(232,185,49,.08);transform:translateY(-2px)}
+
+  /* ===== الأقسام ===== */
+  main{max-width:960px;margin:auto;padding:14px 18px 30px}
+  section{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:22px;
+    padding:26px 26px 20px;margin:20px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    animation:rise .6s ease both;
+  }
+  section:nth-of-type(2){animation-delay:.06s}
+  section:nth-of-type(3){animation-delay:.12s}
+  section:nth-of-type(4){animation-delay:.18s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .sec-title .icon{
+    width:44px;height:44px;border-radius:13px;flex-shrink:0;
+    background:rgba(232,185,49,.12);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    border:1px solid rgba(232,185,49,.2);
+  }
+  .sec-title h2{font-size:21px;color:var(--gold);font-weight:800}
+  .sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+  section p{color:#c6d0e4;font-size:14.5px}
+  section h3{font-size:15.5px;color:var(--text);margin:16px 0 6px;font-weight:700;display:flex;align-items:center;gap:8px}
+  section h3 i{color:var(--gold);font-size:13px}
+  ul{list-style:none;margin-top:6px}
+  ul li{
+    position:relative;padding-inline-start:24px;margin-bottom:8px;color:#c6d0e4;font-size:14px;
+  }
+  ul li::before{
+    content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;
+    position:absolute;inset-inline-start:0;top:4px;color:var(--green);font-size:11px;
+  }
+  .update-tag{
+    display:inline-block;background:rgba(52,152,219,.12);color:var(--blue);
+    border:1px solid rgba(52,152,219,.25);padding:2px 14px;border-radius:20px;font-size:11.5px;margin-top:4px;
+  }
+  .contact-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    padding:9px 18px;border-radius:30px;font-size:13px;font-weight:700;transition:.3s;
+  }
+  .chip:hover{transform:translateY(-2px)}
+  .chip.phone{background:rgba(46,204,113,.12);color:var(--green);border:1px solid rgba(46,204,113,.3)}
+  .chip.wa{background:rgba(37,211,102,.14);color:#25D366;border:1px solid rgba(37,211,102,.35)}
+  .chip.fb{background:rgba(24,119,242,.14);color:#4a9bff;border:1px solid rgba(24,119,242,.35)}
+  .note{
+    background:rgba(243,156,18,.07);border:1px solid rgba(243,156,18,.2);
+    border-radius:14px;padding:12px 16px;margin-top:14px;font-size:13px;color:#e8d9b0;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .note i{color:#f39c12;margin-top:4px}
+  .danger-note{
+    background:rgba(231,76,60,.07);border:1px solid rgba(231,76,60,.22);
+    border-radius:14px;padding:12px 16px;margin-top:14px;font-size:13px;color:#f0c4c0;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .danger-note i{color:var(--red);margin-top:4px}
+
+  /* ===== الفوتر ===== */
+  footer{
+    border-top:1px solid var(--border);background:rgba(10,22,40,.9);
+    padding:18px;text-align:center;color:var(--muted);font-size:12px;
+  }
+  footer .gold{color:var(--gold);font-weight:700}
+  footer a{color:var(--gold);text-decoration:none}
+  @media(max-width:560px){
+    .hero h2{font-size:24px}
+    section{padding:20px 18px 16px;border-radius:18px}
+    .brand h1{font-size:15px}
+  }
+  @media(prefers-color-scheme:light){
+    body{
+      background:linear-gradient(160deg,#f6f7fb,#eef1f8);
+      color:#101a33;
+    }
+    header,footer{background:rgba(255,255,255,.92);border-color:rgba(16,26,51,.08)}
+    .brand p,footer{color:#7a869e}
+    section{background:#ffffff;border-color:rgba(16,26,51,.08);box-shadow:0 8px 24px rgba(16,26,51,.07)}
+    section p,ul li{color:#3c4a68}
+    .nav-pills a{color:#101a33;background:rgba(16,26,51,.04);border-color:rgba(16,26,51,.09)}
+    .nav-pills a:hover{background:rgba(232,185,49,.12)}
+    .hero .sub{color:#7a869e}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="the.png" alt="The Best Academy">
+      <div>
+        <h1>The Best Academy</h1>
+        <p data-i18n="brand_sub">🏆 Ms: Amira Sobhy</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn" onclick="toggleLang()">
+        <i class="fas fa-globe"></i> <span id="langLabel">English</span>
+      </button>
+      <a class="back-btn" href="index_1.html"><i class="fas fa-arrow-right"></i> <span data-i18n="back">العودة للمنصة</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="the.png" alt="The Best Academy">
+  <h2 data-i18n="hero_title">المساعدة والسياسات</h2>
+  <p class="sub" data-i18n="hero_sub">كل ما تحتاج معرفته عن استخدام منصة The Best Academy — بشكل بسيط وواضح.</p>
+</div>
+
+<nav class="nav-pills">
+  <a href="#help"><i class="fas fa-circle-question"></i> <span data-i18n="nav_help">المساعدة</span></a>
+  <a href="#privacy"><i class="fas fa-shield-halved"></i> <span data-i18n="nav_privacy">سياسة الخصوصية</span></a>
+  <a href="#terms"><i class="fas fa-file-contract"></i> <span data-i18n="nav_terms">شروط الاستخدام</span></a>
+  <a href="#delete"><i class="fas fa-user-xmark"></i> <span data-i18n="nav_delete">حذف الحساب</span></a>
+</nav>
+
+<main>
+  <!-- المساعدة -->
+  <section id="help">
+    <div class="sec-title">
+      <span class="icon"><i class="fas fa-circle-question"></i></span>
+      <h2 data-i18n="help_t">المساعدة</h2>
+      <span class="line"></span>
+    </div>
+    <p data-i18n="help_p1">تقدر تسجّل في المنصة بسهولة إما بحساب Google أو بحساب تكنو شارك. بعد التسجيل بيمر الحساب بمراجعة سريعة من المعلّمة وبيتفعّل في أقرب وقت.</p>
+    <p style="margin-top:8px" data-i18n="help_p2">لو واجهتك أي مشكلة في التسجيل أو الدخول أو استخدام أي ميزة، كلمنا في أي وقت وهنرد عليك في أسرع وقت ممكن:</p>
+    <div class="contact-row">
+      <a class="chip phone" href="tel:+201026463211"><i class="fas fa-phone"></i> 01026463211</a>
+      <a class="chip wa" href="https://wa.me/201026463211" target="_blank"><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp">واتساب</span></a>
+      <a class="chip phone" href="tel:+201152569015"><i class="fas fa-phone"></i> 01152569015</a>
+    </div>
+  </section>
+
+  <!-- الخصوصية -->
+  <section id="privacy">
+    <div class="sec-title">
+      <span class="icon"><i class="fas fa-shield-halved"></i></span>
+      <h2 data-i18n="privacy_t">سياسة الخصوصية</h2>
+      <span class="line"></span>
+    </div>
+    <span class="update-tag"><i class="fas fa-rotate"></i> <span data-i18n="privacy_update">آخر تحديث: 16 ديسمبر 2026</span></span>
+
+    <h3><i class="fas fa-database"></i> <span data-i18n="d1_t">البيانات التي نجمعها</span></h3>
+    <ul>
+      <li data-i18n="d1_1">الاسم، رقم هاتف الطالب ورقم هاتف الأب والأم، والصف الدراسي.</li>
+      <li data-i18n="d1_2">البريد الإلكتروني والاسم والصورة الشخصية من حساب Google عند التسجيل به.</li>
+      <li data-i18n="d1_3">اسم المستخدم وكلمة المرور الخاصة بالحساب.</li>
+      <li data-i18n="d1_4">إجابات الواجبات والأسئلة، نتائج الاختبارات، سجل الحضور، ومدى مشاهدة الدروس.</li>
+      <li data-i18n="d1_5">معرّف الجهاز الخاص بإرسال الإشعارات.</li>
+    </ul>
+
+    <h3><i class="fas fa-bullseye"></i> <span data-i18n="d2_t">لماذا نستخدم بياناتك؟</span></h3>
+    <p data-i18n="d2_p">نستخدم البيانات لإدارة الحسابات والدروس والاختبارات، ومتابعة مستوى الطالب أولاً بأول، والتواصل مع ولي الأمر عند الحاجة، وإرسال الإشعارات المهمة. <strong style="color:var(--gold)">لا نبيع بياناتك ولا نستخدمها في أي إعلانات.</strong></p>
+
+    <h3><i class="fas fa-users-gear"></i> <span data-i18n="d3_t">من يطّلع على بياناتك؟</span></h3>
+    <p data-i18n="d3_p">المعلّمة ومسؤولو المنصة فقط. ونستعين بخدمات موثوقة مثل: Google Firebase (التخزين وتسجيل الدخول)، OneSignal (الإشعارات)، وYouTube وFacebook (تشغيل الفيديو) — وكل خدمة منها لها سياسة خصوصية خاصة بها.</p>
+
+    <h3><i class="fas fa-children"></i> <span data-i18n="d4_t">الأطفال وأولياء الأمور</span></h3>
+    <p data-i18n="d4_p">المنصة مخصصة للطلاب، ومن هم أقل من 18 سنة يسجّلون بموافقة ولي الأمر. لولي الأمر الحق الكامل في طلب الاطلاع على بيانات ابنه أو تعديلها أو حذفها في أي وقت.</p>
+
+    <h3><i class="fas fa-box-archive"></i> <span data-i18n="d5_t">الاحتفاظ بالبيانات</span></h3>
+    <p data-i18n="d5_p">نحتفظ بالبيانات طوال فترة وجود الحساب فقط، ويتم حذفها نهائياً فور طلب حذف الحساب.</p>
+  </section>
+
+  <!-- الشروط -->
+  <section id="terms">
+    <div class="sec-title">
+      <span class="icon"><i class="fas fa-file-contract"></i></span>
+      <h2 data-i18n="terms_t">شروط الاستخدام</h2>
+      <span class="line"></span>
+    </div>
+    <ul>
+      <li data-i18n="t_1">أدخل بياناتك الصحيحة عند التسجيل، ولا تشارك حسابك مع أي شخص آخر.</li>
+      <li data-i18n="t_2">المحتوى التعليمي مخصص لطلاب المنصة فقط، ولا يجوز نسخه أو إعادة نشره بأي شكل.</li>
+      <li data-i18n="t_3">الغش أو محاولة اختراق المنصة أو إساءة الاستخدام قد يؤدي إلى إيقاف الحساب نهائياً.</li>
+    </ul>
+    <div class="note">
+      <i class="fas fa-lightbulb"></i>
+      <span data-i18n="terms_note">باستخدامك المنصة فأنت توافق على هذه الشروط، وهدفنا الأساسي هو توفير بيئة تعليمية آمنة ومحترمة للجميع.</span>
+    </div>
+  </section>
+
+  <!-- حذف الحساب -->
+  <section id="delete">
+    <div class="sec-title">
+      <span class="icon" style="background:rgba(231,76,60,.1);color:var(--red);border-color:rgba(231,76,60,.25)"><i class="fas fa-user-xmark"></i></span>
+      <h2 style="color:var(--red)" data-i18n="del_t">حذف الحساب والبيانات</h2>
+      <span class="line"></span>
+    </div>
+    <p data-i18n="del_p">احنا بنحترم قرارك تماماً، وعملية الحذف سهلة وبسيطة وبتتم بنفسك:</p>
+
+    <h3><i class="fas fa-mobile-screen"></i> <span data-i18n="del_in_t">من داخل التطبيق:</span></h3>
+    <p data-i18n="del_in_p">صفحة حسابي ← حذف الحساب ← تأكيد الحذف.</p>
+
+    <h3><i class="fas fa-headset"></i> <span data-i18n="del_out_t">من خارج التطبيق:</span></h3>
+    <p data-i18n="del_out_p">ابعت طلب حذف على واتساب أو اتصل بنا، واذكر اسمك واسم المستخدم أو البريد الإلكتروني. هنتحقق إنك صاحب الحساب (أو ولي أمره) وبعدها بننفذ الحذف خلال 30 يوم كحد أقصى.</p>
+
+    <div class="contact-row">
+      <a class="chip phone" href="tel:+201026463211"><i class="fas fa-phone"></i> 01026463211</a>
+      <a class="chip wa" href="https://wa.me/201026463211" target="_blank"><i class="fab fa-whatsapp"></i> <span data-i18n="whatsapp2">واتساب</span></a>
+      <a class="chip phone" href="tel:+201152569015"><i class="fas fa-phone"></i> 01152569015</a>
+    </div>
+
+    <div class="danger-note">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span data-i18n="del_note"><strong>ملحوظة:</strong> بيتحذف نهائياً: بيانات الحساب، الإجابات، النتائج، سجل الحضور، تقدّم الدروس، ومعرّف الإشعارات — ولا يمكن استرجاعها بعد الحذف.</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span class="gold">The Best Academy</span> | <span data-i18n="foot_teacher">Ms: Amira Sobhy</span></p>
+  <p style="margin-top:4px"><span data-i18n="foot_rights">© 2026 جميع الحقوق محفوظة</span> · <a href="index_1.html" data-i18n="foot_back">العودة للمنصة</a></p>
+</footer>
+
+<script>
+const T = {
+  ar: {
+    brand_sub:"🏆 Ms: Amira Sobhy", back:"العودة للمنصة",
+    hero_title:"المساعدة والسياسات",
+    hero_sub:"كل ما تحتاج معرفته عن استخدام منصة The Best Academy — بشكل بسيط وواضح.",
+    nav_help:"المساعدة", nav_privacy:"سياسة الخصوصية", nav_terms:"شروط الاستخدام", nav_delete:"حذف الحساب",
+    help_t:"المساعدة",
+    help_p1:"تقدر تسجّل في المنصة بسهولة إما بحساب Google أو بحساب تكنو شارك. بعد التسجيل بيمر الحساب بمراجعة سريعة من المعلّمة وبيتفعّل في أقرب وقت.",
+    help_p2:"لو واجهتك أي مشكلة في التسجيل أو الدخول أو استخدام أي ميزة، كلمنا في أي وقت وهنرد عليك في أسرع وقت ممكن:",
+    whatsapp:"واتساب",
+    privacy_t:"سياسة الخصوصية",
+    privacy_update:"آخر تحديث: 16 ديسمبر 2026",
+    d1_t:"البيانات التي نجمعها",
+    d1_1:"الاسم، رقم هاتف الطالب ورقم هاتف الأب والأم، والصف الدراسي.",
+    d1_2:"البريد الإلكتروني والاسم والصورة الشخصية من حساب Google عند التسجيل به.",
+    d1_3:"اسم المستخدم وكلمة المرور الخاصة بالحساب.",
+    d1_4:"إجابات الواجبات والأسئلة، نتائج الاختبارات، سجل الحضور، ومدى مشاهدة الدروس.",
+    d1_5:"معرّف الجهاز الخاص بإرسال الإشعارات.",
+    d2_t:"لماذا نستخدم بياناتك؟",
+    d2_p:"نستخدم البيانات لإدارة الحسابات والدروس والاختبارات، ومتابعة مستوى الطالب أولاً بأول، والتواصل مع ولي الأمر عند الحاجة، وإرسال الإشعارات المهمة. لا نبيع بياناتك ولا نستخدمها في أي إعلانات.",
+    d3_t:"من يطّلع على بياناتك؟",
+    d3_p:"المعلّمة ومسؤولو المنصة فقط. ونستعين بخدمات موثوقة مثل: Google Firebase (التخزين وتسجيل الدخول)، OneSignal (الإشعارات)، وYouTube وFacebook (تشغيل الفيديو) — وكل خدمة منها لها سياسة خصوصية خاصة بها.",
+    d4_t:"الأطفال وأولياء الأمور",
+    d4_p:"المنصة مخصصة للطلاب، ومن هم أقل من 18 سنة يسجّلون بموافقة ولي الأمر. لولي الأمر الحق الكامل في طلب الاطلاع على بيانات ابنه أو تعديلها أو حذفها في أي وقت.",
+    d5_t:"الاحتفاظ بالبيانات",
+    d5_p:"نحتفظ بالبيانات طوال فترة وجود الحساب فقط، ويتم حذفها نهائياً فور طلب حذف الحساب.",
+    terms_t:"شروط الاستخدام",
+    t_1:"أدخل بياناتك الصحيحة عند التسجيل، ولا تشارك حسابك مع أي شخص آخر.",
+    t_2:"المحتوى التعليمي مخصص لطلاب المنصة فقط، ولا يجوز نسخه أو إعادة نشره بأي شكل.",
+    t_3:"الغش أو محاولة اختراق المنصة أو إساءة الاستخدام قد يؤدي إلى إيقاف الحساب نهائياً.",
+    terms_note:"باستخدامك المنصة فأنت توافق على هذه الشروط، وهدفنا الأساسي هو توفير بيئة تعليمية آمنة ومحترمة للجميع.",
+    del_t:"حذف الحساب والبيانات",
+    del_p:"احنا بنحترم قرارك تماماً، وعملية الحذف سهلة وبسيطة وبتتم بنفسك:",
+    del_in_t:"من داخل التطبيق:",
+    del_in_p:"صفحة حسابي ← حذف الحساب ← تأكيد الحذف.",
+    del_out_t:"من خارج التطبيق:",
+    del_out_p:"ابعت طلب حذف على واتساب أو اتصل بنا، واذكر اسمك واسم المستخدم أو البريد الإلكتروني. هنتحقق إنك صاحب الحساب (أو ولي أمره) وبعدها بننفذ الحذف خلال 30 يوم كحد أقصى.",
+    whatsapp2:"واتساب",
+    del_note:"ملحوظة: بيتحذف نهائياً: بيانات الحساب، الإجابات، النتائج، سجل الحضور، تقدّم الدروس، ومعرّف الإشعارات — ولا يمكن استرجاعها بعد الحذف.",
+    foot_teacher:"Ms: Amira Sobhy",
+    foot_rights:"© 2026 جميع الحقوق محفوظة",
+    foot_back:"العودة للمنصة"
+  },
+  en: {
+    brand_sub:"🏆 Ms: Amira Sobhy", back:"Back to Platform",
+    hero_title:"Help & Policies",
+    hero_sub:"Everything you need to know about using The Best Academy — simple and clear.",
+    nav_help:"Help", nav_privacy:"Privacy Policy", nav_terms:"Terms of Use", nav_delete:"Delete Account",
+    help_t:"Help",
+    help_p1:"You can easily sign up with a Google account or a Tecno Shark account. After signing up, your account goes through a quick review by the teacher and gets activated shortly.",
+    help_p2:"If you face any problem with registration, login, or any feature, contact us anytime and we will reply as soon as possible:",
+    whatsapp:"WhatsApp",
+    privacy_t:"Privacy Policy",
+    privacy_update:"Last updated: December 16, 2026",
+    d1_t:"Data We Collect",
+    d1_1:"Name, student's phone number, father's and mother's phone numbers, and grade.",
+    d1_2:"Email address, name, and profile picture from your Google account when signing up with it.",
+    d1_3:"Username and password of the account.",
+    d1_4:"Homework and question answers, exam results, attendance records, and lesson watch progress.",
+    d1_5:"Device identifier used for notifications.",
+    d2_t:"Why We Use Your Data",
+    d2_p:"We use the data to manage accounts, lessons, and exams, to follow up on each student's progress, to communicate with parents when needed, and to send important notifications. We do not sell your data or use it for advertising.",
+    d3_t:"Who Can Access Your Data?",
+    d3_p:"Only the teacher and platform administrators. We also rely on trusted services such as: Google Firebase (storage and authentication), OneSignal (notifications), and YouTube & Facebook (video playback) — each with its own privacy policy.",
+    d4_t:"Children & Parents",
+    d4_p:"The platform is designed for students. Anyone under 18 must register with parental consent. Parents have the full right to request access to, modification of, or deletion of their child's data at any time.",
+    d5_t:"Data Retention",
+    d5_p:"We keep the data only while the account exists, and it is permanently deleted once the account deletion is requested.",
+    terms_t:"Terms of Use",
+    t_1:"Enter your correct information when registering, and do not share your account with anyone else.",
+    t_2:"The educational content is for platform students only; copying or republishing it in any form is not allowed.",
+    t_3:"Cheating, attempting to hack the platform, or misuse may result in permanent account suspension.",
+    terms_note:"By using the platform, you agree to these terms. Our main goal is to provide a safe and respectful learning environment for everyone.",
+    del_t:"Account & Data Deletion",
+    del_p:"We fully respect your decision, and the deletion process is simple and can be done by yourself:",
+    del_in_t:"From inside the app:",
+    del_in_p:"My Account page ← Delete Account ← Confirm.",
+    del_out_t:"From outside the app:",
+    del_out_p:"Send a deletion request via WhatsApp or call us, and mention your name and username or email. We will verify that you are the account owner (or their parent), then complete the deletion within a maximum of 30 days.",
+    whatsapp2:"WhatsApp",
+    del_note:"Note: the following is permanently deleted: account data, answers, results, attendance records, lesson progress, and notification identifier — and cannot be recovered after deletion.",
+    foot_teacher:"Ms: Amira Sobhy",
+    foot_rights:"© 2026 All rights reserved",
+    foot_back:"Back to Platform"
+  }
+};
+
+let lang = localStorage.getItem("helpLang") || "ar";
+
+function applyLang(){
+  const dict = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.getElementById("langLabel").textContent = lang === "ar" ? "English" : "العربية";
+  document.title = lang === "ar" ? "المساعدة والسياسات - The Best Academy" : "Help & Policies - The Best Academy";
+}
+
+function toggleLang(){
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("helpLang", lang);
+  applyLang();
+}
+
+applyLang();
+</script>
+</body>
+</html>
