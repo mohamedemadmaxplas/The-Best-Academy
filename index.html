@@ -29,16 +29,16 @@
     <link
       rel="icon"
       type="image/png"
-      href="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png"
+      href="the.png"
     />
     <link
       rel="shortcut icon"
       type="image/png"
-      href="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png"
+      href="the.png"
     />
     <link
       rel="apple-touch-icon"
-      href="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png"
+      href="the.png"
     />
 
     <style>
@@ -2485,8 +2485,15 @@
           max-width: 330px;
         }
       }
+
+      /* ===== لمسات تحسين عامة ===== */
+      ::selection { background: rgba(232,185,49,0.35); color: #ffffff; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      .btn:active, .btn-landing:active, .btn-header:active, .btn-landing:hover { }
+      .btn-landing:active, .btn-header:active, .btn:active { transform: translateY(0) scale(0.97) !important; }
     </style>
-  </head>
+  <base target="_blank">
+</head>
   <body>
     <div id="app"></div>
 
@@ -2925,7 +2932,7 @@
                     cursor: pointer;
                     flex-shrink: 0;
                 " onclick="renderLandingPage()">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                    <img src="the.png" 
                          alt="The Best Academy" 
                          style="
                              width: 32px; 
@@ -3004,6 +3011,24 @@
                         من نحن
                     </button>
                     
+                    <!-- زر المساعدة -->
+                    <button onclick="window.open('help.html','_self')" 
+                            style="
+                                padding: 4px 10px;
+                                border-radius: 20px;
+                                font-family: 'Cairo', sans-serif;
+                                font-weight: 600;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                                border: 1px solid ${colors.btnBorder};
+                                font-size: 11px;
+                                white-space: nowrap;
+                                background: ${colors.btnAboutBg};
+                                color: ${colors.btnAboutColor};
+                            ">
+                        <i class="fas fa-question-circle"></i> المساعدة
+                    </button>
+
                     <!-- زر دخول -->
                     <button onclick="renderLoginPage()" 
                             style="
@@ -3093,7 +3118,7 @@
                         position: relative;
                         z-index: 1;
                     ">
-                        <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                        <img src="the.png" 
                              alt="The Best Academy" 
                              style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
@@ -3395,7 +3420,7 @@
         color: ${colors.textMuted};
         font-size: 7px;
     ">
-        <p>© 2025 جميع الحقوق محفوظة | 
+        <p>© 2026 جميع الحقوق محفوظة | 
             <span style="color: ${colors.accent}; font-weight: 600;">The Best Academy</span> 
             | <span style="color: ${colors.textMuted};">Ms: Amira Sobhy</span>
         </p>
@@ -3580,7 +3605,7 @@
                 </div>
                 
                 <div style="display: flex; align-items: center; gap: 8px; order: 1; cursor: pointer;" onclick="renderLandingPage()">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                    <img src="the.png" 
                          alt="The Best Academy" 
                          style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid ${colors.accent};">
                     <div>
@@ -3611,7 +3636,7 @@
                         border: 3px solid ${colors.accent}; 
                         box-shadow: 0 0 25px ${colors.accent}15;
                     ">
-                        <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy" style="width:100%; height:100%; object-fit:cover;">
+                        <img src="the.png" alt="The Best Academy" style="width:100%; height:100%; object-fit:cover;">
                     </div>
                     <h1 style="
                         font-size: 30px; 
@@ -4280,7 +4305,7 @@
         color: ${colors.textMuted};
         font-size: 7px;
     ">
-        <p>© 2025 جميع الحقوق محفوظة | 
+        <p>© 2026 جميع الحقوق محفوظة | 
             <span style="color: ${colors.accent}; font-weight: 600;">The Best Academy</span> 
             | <span style="color: ${colors.textMuted};">Ms: Amira Sobhy</span>
         </p>
@@ -4855,6 +4880,25 @@
                     <i class="fas fa-home"></i> الرئيسية
                 </button>
 
+                <!-- زر المساعدة -->
+                <button onclick="window.open('help.html','_self')" style="
+                    padding: 6px 16px;
+                    border-radius: 30px;
+                    border: 1.5px solid ${colors.accent};
+                    background: ${isLightMode ? "rgba(108,76,224,0.08)" : "rgba(139,111,245,0.12)"};
+                    color: ${colors.accent};
+                    cursor: pointer;
+                    font-family: 'Cairo', sans-serif;
+                    font-weight: 600;
+                    font-size: 12px;
+                    transition: 0.3s;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                ">
+                    <i class="fas fa-question-circle"></i> المساعدة
+                </button>
+
                 <!-- زر تغيير الوضع -->
                 <button onclick="toggleTheme()" style="
                     width: 34px; height: 34px;
@@ -4895,7 +4939,7 @@
                     border: 3px solid ${colors.accent};
                     box-shadow: 0 0 30px ${colors.accent}20;
                 ">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                    <img src="the.png" 
                          alt="The Best Academy" 
                          style="width:100%; height:100%; object-fit:cover;">
                 </div>
@@ -5083,6 +5127,25 @@
                     <i class="fas fa-arrow-right"></i> رجوع
                 </button>
 
+                <!-- زر المساعدة -->
+                <button onclick="window.open('help.html','_self')" style="
+                    padding: 6px 16px;
+                    border-radius: 30px;
+                    border: 1.5px solid ${colors.accent};
+                    background: ${isLightMode ? "rgba(108,76,224,0.08)" : "rgba(139,111,245,0.12)"};
+                    color: ${colors.accent};
+                    cursor: pointer;
+                    font-family: 'Cairo', sans-serif;
+                    font-weight: 600;
+                    font-size: 12px;
+                    transition: 0.3s;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                ">
+                    <i class="fas fa-question-circle"></i> المساعدة
+                </button>
+
                 <!-- زر تغيير الوضع -->
                 <button onclick="toggleTheme()" style="
                     width: 34px; height: 34px;
@@ -5123,7 +5186,7 @@
                     border: 3px solid ${colors.accent};
                     box-shadow: 0 0 30px ${colors.accent}20;
                 ">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                    <img src="the.png" 
                          alt="The Best Academy" 
                          style="width:100%; height:100%; object-fit:cover;">
                 </div>
@@ -6953,7 +7016,7 @@
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
         <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy" class="sidebar-logo">
+                <img src="the.png" alt="The Best Academy" class="sidebar-logo">
                 <h3>The Best Academy</h3>
                 <p>لوحة تحكم المدير</p>
             </div>
@@ -6991,7 +7054,7 @@
                 gap: 12px; 
                 cursor: pointer;
             " onclick="renderLandingPage()">
-                <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                <img src="the.png" 
                      alt="The Best Academy" 
                      style="
                          width: 45px; 
@@ -7134,7 +7197,7 @@
         </div>
 
         <div class="footer" style="background:rgba(10,22,40,0.95); color:rgba(255,255,255,0.2); padding:12px; text-align:center; margin-top:20px; border-top:1px solid rgba(232,185,49,0.04); font-size:12px;">
-            <p>© 2025 <span style="color:#e8b931;">The Best Academy</span> | Ms: Amira Sobhy</p>
+            <p>© 2026 <span style="color:#e8b931;">The Best Academy</span> | Ms: Amira Sobhy</p>
         </div>
     `;
 
@@ -7924,7 +7987,7 @@
         <body>
             <div class="report-container">
                 <div class="header">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy">
+                    <img src="the.png" alt="The Best Academy">
                     <h1>The Best <span>Academy</span></h1>
                     <p class="subtitle">🏆 Ms: Amira Sobhy</p>
                     <h2 style="color:#0a1628; margin-top:10px; font-size:20px;">
@@ -7979,7 +8042,7 @@
                 </div>
 
                 <div class="footer">
-                    <p>© 2025 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
+                    <p>© 2026 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
                 </div>
             </div>
         </body>
@@ -8908,7 +8971,7 @@
         <body>
             <div class="report-container">
                 <div class="header">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy">
+                    <img src="the.png" alt="The Best Academy">
                     <h1>The Best <span>Academy</span></h1>
                     <p class="subtitle">🏆 Ms: Amira Sobhy</p>
                     <h2 style="color:#0a1628; margin-top:10px; font-size:20px;">
@@ -8961,7 +9024,7 @@
                 </div>
 
                 <div class="footer">
-                    <p>© 2025 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
+                    <p>© 2026 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
                     <p style="font-size:10px; color:#ccc;">تم إنشاء هذا التقرير بواسطة نظام The Best Academy</p>
                 </div>
             </div>
@@ -9585,7 +9648,7 @@
         <body>
             <div class="report-container">
                 <div class="header">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy">
+                    <img src="the.png" alt="The Best Academy">
                     <h1>The Best <span>Academy</span></h1>
                     <p class="subtitle">🏆 Ms: Amira Sobhy</p>
                     <h2 style="color:#0a1628; margin-top:10px; font-size:20px;">
@@ -9646,7 +9709,7 @@
                 </div>
 
                 <div class="footer">
-                    <p>© 2025 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
+                    <p>© 2026 The Best Academy | Ms: Amira Sobhy | جميع الحقوق محفوظة</p>
                     <p style="font-size:10px; color:#ccc;">تم إنشاء هذا التقرير بواسطة نظام The Best Academy</p>
                 </div>
             </div>
@@ -10081,7 +10144,7 @@
             border-left: 2px solid ${colors.sidebarBorder};
         ">
             <div class="sidebar-header">
-                <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" alt="The Best Academy" class="sidebar-logo" style="border-color: ${colors.accent};">
+                <img src="the.png" alt="The Best Academy" class="sidebar-logo" style="border-color: ${colors.accent};">
                 <h3 style="color: ${colors.textPrimary};">The Best Academy</h3>
                 <p style="color: ${colors.textSecondary};">👋 مرحباً ${escapeHtml(student.name)}</p>
                 <div style="
@@ -10133,7 +10196,7 @@
                 transition: all 0.3s ease;
             ">
                 <div style="display: flex; align-items: center; gap: 12px; cursor: pointer;" onclick="renderLandingPage()">
-                    <img src="https://i.ibb.co/SX9y9f5m/Chat-GPT-Image-Aug-31-2026-09-29-15-AM.png" 
+                    <img src="the.png" 
                          alt="The Best Academy" 
                          style="
                              width: 45px; 
@@ -10475,7 +10538,7 @@
             font-size: 12px;
             transition: all 0.3s ease;
         ">
-            <p>© 2025 <span style="color: ${colors.accent}; font-weight: 600;">The Best Academy</span> | Ms: Amira Sobhy</p>
+            <p>© 2026 <span style="color: ${colors.accent}; font-weight: 600;">The Best Academy</span> | Ms: Amira Sobhy</p>
         </div>
     `;
 
